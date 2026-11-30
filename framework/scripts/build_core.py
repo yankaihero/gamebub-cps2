@@ -177,7 +177,11 @@ def build(
         for name in target.verilog_defines
     }
     jt_defs = {
-        "CPS15": True,
+        "CPS2": True,
+        "JTFRAME_PXLCLK": 8,
+        "JTFRAME_SDRAM_LARGE": True,
+        "CPS1_NOOBJ": True,
+        "NOFIR": True,
         "CPS_VRAM": True,
         "ROMCACHE": True,
         "JTFRAME_MCLK": 96000000,

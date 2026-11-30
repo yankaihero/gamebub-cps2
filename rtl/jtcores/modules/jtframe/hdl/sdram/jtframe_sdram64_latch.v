@@ -13,10 +13,10 @@ module jtframe_sdram64_latch #(parameter LATCH=0, AW=22)(
     output reg [AW-1:0] ba1_addr_l,
     output reg [AW-1:0] ba2_addr_l,
     output reg [AW-1:0] ba3_addr_l,
-    input      [  12:0] ba0_row,
-    input      [  12:0] ba1_row,
-    input      [  12:0] ba2_row,
-    input      [  12:0] ba3_row,
+    input      [  13:0] ba0_row,
+    input      [  13:0] ba1_row,
+    input      [  13:0] ba2_row,
+    input      [  13:0] ba3_row,
     input         [3:0] rd,
     input         [3:0] wr,
     input         [3:0] rdy,
@@ -50,10 +50,10 @@ generate
                 ba1_addr_l <= ba1_addr;
                 ba2_addr_l <= ba2_addr;
                 ba3_addr_l <= ba3_addr;
-                match[0]   <= ba0_addr[RMSB:RLSB]===ba0_row;
-                match[1]   <= ba1_addr[RMSB:RLSB]===ba1_row;
-                match[2]   <= ba2_addr[RMSB:RLSB]===ba2_row;
-                match[3]   <= ba3_addr[RMSB:RLSB]===ba3_row;
+                match[0]   <= {(AW==23 ? ba0_addr[AW-1] : 1'b0), ba0_addr[RMSB:RLSB]}===ba0_row;
+                match[1]   <= {(AW==23 ? ba1_addr[AW-1] : 1'b0), ba1_addr[RMSB:RLSB]}===ba1_row;
+                match[2]   <= {(AW==23 ? ba2_addr[AW-1] : 1'b0), ba2_addr[RMSB:RLSB]}===ba2_row;
+                match[3]   <= {(AW==23 ? ba3_addr[AW-1] : 1'b0), ba3_addr[RMSB:RLSB]}===ba3_row;
                 wr_l       <= wr & ~rdy;
                 rd_l       <= rd;
                 noreq      <= ~|{wr,rd,prog_rq};
@@ -65,10 +65,10 @@ generate
                 ba1_addr_l = ba1_addr;
                 ba2_addr_l = ba2_addr;
                 ba3_addr_l = ba3_addr;
-                match[0]   = ba0_addr[RMSB:RLSB]===ba0_row;
-                match[1]   = ba1_addr[RMSB:RLSB]===ba1_row;
-                match[2]   = ba2_addr[RMSB:RLSB]===ba2_row;
-                match[3]   = ba3_addr[RMSB:RLSB]===ba3_row;
+                match[0]   = {(AW==23 ? ba0_addr[AW-1] : 1'b0), ba0_addr[RMSB:RLSB]}===ba0_row;
+                match[1]   = {(AW==23 ? ba1_addr[AW-1] : 1'b0), ba1_addr[RMSB:RLSB]}===ba1_row;
+                match[2]   = {(AW==23 ? ba2_addr[AW-1] : 1'b0), ba2_addr[RMSB:RLSB]}===ba2_row;
+                match[3]   = {(AW==23 ? ba3_addr[AW-1] : 1'b0), ba3_addr[RMSB:RLSB]}===ba3_row;
                 wr_l       = wr;
                 rd_l       = rd;
                 noreq      = ~|{wr,rd,prog_rq};

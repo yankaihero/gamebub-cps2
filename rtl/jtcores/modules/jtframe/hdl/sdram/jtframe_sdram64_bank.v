@@ -44,7 +44,7 @@ module jtframe_sdram64_bank #(
     input               all_act,
 
     // row matching
-    output reg  [12:0]  row,
+    output reg  [13:0]  row,
     input               match,
 
     // SDRAM interface
@@ -225,7 +225,7 @@ always @(posedge clk) begin
         end
 
         if( do_act ) begin
-            row     <= addr_row;
+            row     <= {(AW==23 ? addr[AW-1] : 1'b0), addr_row};
             prechd  <= 0;
             actd    <= 1;
         end

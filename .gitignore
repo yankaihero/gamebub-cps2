@@ -1,10 +1,21 @@
-out/
+# Build & Synthesis outputs
 build/
-*.bit
-*.bit.hs
-*.log
+out/
+.bsp/
+.mill/
 *.jou
+*.log
 *.str
-*.bak*
-__pycache__/
-.Xil/
+*.tmp
+
+# Backups & OS files
+*.bak
+*.bak_*
+*~
+.DS_Store
+Thumbs.db
+
+# Proprietary ROMs (Never commit)
+*.rom
+*.zip
+*.7z

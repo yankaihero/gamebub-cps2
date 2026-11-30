@@ -148,7 +148,7 @@ module cps_gamebub_top (
   // 32-bit Word -> 4x 8-bit Byte 拆包状态机
   reg [3:0]  unpack_step     = 4'd0;
   reg        unpack_waiting  = 1'b0;
-  reg [23:0] unpack_addr     = 24'd0;
+  reg [25:0] unpack_addr     = 26'd0;
   reg [31:0] unpack_data     = 32'd0;
 
   always @(posedge clk48) begin
@@ -183,7 +183,7 @@ module cps_gamebub_top (
           if (host_mem_address[31:28] == 4'h1) begin
             // 0x1000_0000: ROM 数据突发写入
             ioctl_rom_r    <= 1'b1;
-            unpack_addr    <= host_mem_address[23:0];
+            unpack_addr    <= host_mem_address[25:0];
             unpack_data    <= host_mem_dataWrite;
             wr_toggle_48   <= ~wr_toggle_48;
             unpack_waiting <= 1'b1;
@@ -338,7 +338,7 @@ module cps_gamebub_top (
   wire sdram_init;
   wire core_rst = rst96 | sdram_init | ~core_running | dwnld_busy;
 
-  jtcps15_game u_cps1 (
+  jtcps2_game u_cps1 (
     .rst(core_rst), .clk(clk96), .rst24(rst24), .clk24(clk24),
     .rst48(rst48), .clk48(clk48), .rst96(rst96), .clk96(clk96),
     .pxl2_cen(pxl2_cen), .pxl_cen(pxl_cen),
@@ -379,7 +379,7 @@ module cps_gamebub_top (
   wire sdram_is_out = sdram_wr_active || sdram_wr_hold;
   assign sdram_dq_bus = sdram_is_out ? 16'hzzzz : sdram_dataIn;
 
-  wire chip_sel = prog_we ? prog_addr[22] : ba0_addr[22];
+  wire sdram_chip, sdram_both_cs;
 
   reg [12:0] rfsh_cnt = 13'd0;
   always @(posedge clk96) begin
@@ -410,7 +410,7 @@ module cps_gamebub_top (
           end
         end
         2'd1: begin
-          ioctl_addr_r <= {2'd0, unpack_addr} + {24'd0, u96_byte};
+          ioctl_addr_r <= unpack_addr + {24'd0, u96_byte};
           case (u96_byte)
             2'd0: ioctl_dout_r <= unpack_data[7:0];
             2'd1: ioctl_dout_r <= unpack_data[15:8];
@@ -441,7 +441,7 @@ module cps_gamebub_top (
     end
   end
 
-  jtframe_sdram64 #(.AW(22), .HF(1), .MISTER(0), .BA0_AUTOPRECH(1)) u_sdram (
+  jtframe_sdram64 #(.AW(23), .HF(1), .MISTER(0), .BA0_AUTOPRECH(1)) u_sdram (
     .rst(rst96), .clk(clk96), .init(sdram_init),
     .ba0_addr(ba0_addr), .ba1_addr(ba1_addr), .ba2_addr(ba2_addr), .ba3_addr(ba3_addr),
     .rd(ba_rd), .wr(ba_wr),
@@ -457,11 +457,12 @@ module cps_gamebub_top (
     .sdram_dq(), .sdram_dq_in(sdram_dataIn), .sdram_dq_out(sdram_dataOut), .sdram_dq_oe(sdram_dataDir),
     .sdram_a(sdram_address), .sdram_dqml(sdram_dqm[0]), .sdram_dqmh(sdram_dqm[1]),
     .sdram_nwe(sdram_we), .sdram_ncas(sdram_cas), .sdram_nras(sdram_ras),
-    .sdram_ncs(sdram_cs_n), .sdram_ba(sdram_bank), .sdram_cke(sdram_cke[0])
+    .sdram_ncs(sdram_cs_n), .sdram_ba(sdram_bank), .sdram_cke(sdram_cke[0]),
+    .sdram_chip(sdram_chip), .sdram_both_cs(sdram_both_cs)
   );
 
   assign sdram_cke[1]  = sdram_cke[0];
-  assign sdram_cs      = {1'b1, sdram_cs_n};
+  assign sdram_cs      = sdram_both_cs ? {sdram_cs_n, sdram_cs_n} : (sdram_chip ? {sdram_cs_n, 1'b1} : {1'b1, sdram_cs_n});
   // sdram_dataOut & sdram_dataDir directly driven by u_sdram
 
   reg [8:0] x_cnt = 9'd0;

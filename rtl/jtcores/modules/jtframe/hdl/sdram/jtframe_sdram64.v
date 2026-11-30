@@ -96,7 +96,9 @@ module jtframe_sdram64 #(
     output              sdram_ncas,     // SDRAM Column Address Strobe
     output              sdram_nras,     // SDRAM Row Address Strobe
     output              sdram_ncs,      // SDRAM Chip Select
-    output              sdram_cke       // SDRAM Chip Select
+    output              sdram_cke,      // SDRAM Chip Select
+    output reg          sdram_chip,
+    output reg          sdram_both_cs
 );
 /* verilator coverage_off */
 localparam BURSTLEN=(BA0_LEN>32 || BA1_LEN>32 ||BA2_LEN>32 ||BA3_LEN>32) ? 64 :(
@@ -122,8 +124,8 @@ wire        all_act, rfshing, rfsh_br, noreq, help;
 reg         all_dbusy, all_dbusy64;
 reg   [3:0] bg, cmd;
 reg  [14:0] prio_lfsr;
-wire [12:0] bx0_a, bx1_a, bx2_a, bx3_a, init_a, next_a, rfsh_a,
-            ba0_row, ba1_row, ba2_row, ba3_row;
+wire [12:0] bx0_a, bx1_a, bx2_a, bx3_a, init_a, next_a, rfsh_a;
+wire [13:0] ba0_row, ba1_row, ba2_row, ba3_row;
 wire [ 1:0] next_ba, prio;
 wire [15:0] din;
 
@@ -206,6 +208,8 @@ always @(posedge clk) begin
 
     sdram_ba      <= next_ba;
     sdram_a[10:0] <= next_a[10:0];
+    sdram_chip    <= (AW==23) ? (prog_en ? prog_addr[22] : (bg[3] ? ba3_addr_l[22] : (bg[2] ? ba2_addr_l[22] : (bg[1] ? ba1_addr_l[22] : ba0_addr_l[22])))) : 1'b0;
+    sdram_both_cs <= init || rfshing || (next_cmd == CMD_PRECHARGE);
 
     wr_l <= wr_aux & ~ba_rdy;
 
