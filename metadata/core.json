@@ -1,18 +1,18 @@
 {
   "metadata": {
-    "id": "yank.CPS1",
-    "name": "Capcom CPS-1",
+    "id": "yank.CPS15",
+    "name": "Capcom CPS-1.5",
     "author": "Jotego, yank",
     "version": "1.0.0",
-    "release_date": "2026-11-29",
+    "release_date": "2026-11-30",
     "license": "GPL-3.0-or-later",
-    "min_firmware": "1.1.0-beta4",
-    "url": "https://github.com/yankaihero/gamebub-cps1"
+    "url": "https://github.com/yankaihero/gamebub-cps15"
   },
   "bitstreams": [
     {
       "target": "gamebub_rev4",
       "filename": "CpsCore-gamebub_rev4.bit"
     }
-  ]
+  ],
+  "min_firmware": "1.1.0-beta4"
 }

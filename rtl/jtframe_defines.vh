@@ -12,7 +12,7 @@
 `define JTFRAME_HEADER 64
 
 `define JTFRAME_SDRAM96
-`define CPS1
+`define CPS15
 `define JTFRAME_BA0_AUTOPRECH 1
 `define JTFRAME_BA0_LEN 64
 `define JTFRAME_BA2_LEN 64

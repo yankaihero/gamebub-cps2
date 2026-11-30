@@ -1,8 +1,10 @@
 out/
 build/
-*.jou
+*.bit
+*.bit.hs
 *.log
+*.jou
 *.str
-.Xil/
+*.bak*
 __pycache__/
-.DS_Store
+.Xil/

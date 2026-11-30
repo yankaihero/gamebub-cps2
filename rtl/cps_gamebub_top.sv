@@ -338,7 +338,7 @@ module cps_gamebub_top (
   wire sdram_init;
   wire core_rst = rst96 | sdram_init | ~core_running | dwnld_busy;
 
-  jtcps1_game u_cps1 (
+  jtcps15_game u_cps1 (
     .rst(core_rst), .clk(clk96), .rst24(rst24), .clk24(clk24),
     .rst48(rst48), .clk48(clk48), .rst96(rst96), .clk96(clk96),
     .pxl2_cen(pxl2_cen), .pxl_cen(pxl_cen),
