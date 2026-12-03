@@ -1,25 +1,25 @@
-# Capcom CPS-2 FPGA Core for Game Bub (Rev4)
+# Game Bub CPS-2 FPGA Core
 
-Port of JOTEGO's **JTCPS2** arcade core to the **Game Bub (Rev4)** FPGA handheld, featuring full **dual-chip 64 MiB SDRAM** support for large-capacity CPS-2 titles (24-32 MiB).
+Capcom Play System 2 (CPS-2) arcade FPGA core ported to **Game Bub (rev 4)**.
 
 ## Features
 
-- **Dual-Chip 64 MiB SDRAM (`AW=23`)**: Utilizes both onboard 32 MiB SDRAM chips (`sdram_cs[1:0]`) on Game Bub Rev4 via `addr[22]` chip selection, preventing address wraparound on 16-32 MiB sprite/tilemap ROMs.
-- **Cross-Chip Row-Match Protection**: Extends row tracking to 14 bits (`{chip_bit, row[12:0]}`) in `jtframe_sdram64` to avoid false row hits when switching between Chip 0 and Chip 1, with broadcast initialization and refresh across both chips.
-- **26-Bit Host ROM Loader**: Expanded host memory unpacker in `cps_gamebub_top.sv` to support up to 64 MiB ROM transfers without 16 MiB wraparound.
-- **CPS-2 Decryption & QSound Audio**: Full 20-byte Kabuki/CPS-2 key loading (`JTFRAME_HEADER=64`), 8 MHz pixel clock enable (`JTFRAME_PXLCLK=8`), and stereo QSound audio output.
+* **Full-Width Display (Zero Clipping)**: Outputs the native `384×224` CPS-2 resolution with centered `384 → 720` horizontal scaling and `2×` integer vertical scaling (`720×448`), fitting cleanly inside the Game Bub rev 4 visible screen area without cutting off HUD elements or coin counters.
+* **CRT Scanlines**: Built-in CRT scanline filter (`25%` / `50%` / `75%`) toggleable from the OSD menu. Paired with integer `2×` vertical scaling for sharp, authentic arcade visuals without moiré artifacts.
+* **Test Menu Support**: Access the built-in CPS-2 Test Menu directly from the core settings to configure game difficulty, sound, and system options.
 
-## Installation 
+## Installation
 
-1. Copy the entire `release/yank.CPS2` folder to `cores/yank.CPS2` on your Game Bub SD card (`CpsCore-gamebub_rev4.bit`, `core.json`, `files.json`, `settings.json`).
-2. Place JOTEGO MRA-converted `.rom` files (with 64-byte header + 20-byte decryption key) into your CPS-2 ROM folder on the SD card.
-3. Launch the core on Game Bub Rev4 and select a `.rom` file.
+1. Download the latest release package from [Releases](../../releases).
+2. Extract the archive and copy the `yank.CPS2` core files (`*.bit`, `core.json`, `files.json`, `settings.json`) to your Game Bub SD card.
+3. Place your converted CPS-2 ROMs in the ROMs folder and launch from the Game Bub menu.
 
-## Building from Source
+## Changelog
 
-Run `./build_bitstream.sh` in a Linux/WSL2 environment with Xilinx Vivado and Mill installed. Output: `build/CpsCore-gamebub_rev4/CpsCore-gamebub_rev4.bit`.
+### v1.1.0
+* **Display**: Restored full `384×224` native horizontal output and added centered `384 → 720` scaling to eliminate left/right edge clipping on Game Bub rev 4.
+* **Video**: Added toggleable CRT scanline effect (`25%` / `50%` / `75%`).
+* **Settings**: Added CPS-2 Test Menu support in `settings.json`.
 
-## Credits & License
-
-- **JTCPS2 / JTFRAME**: Copyright (c) Jose Tejada Gomez (@jotego), licensed under **GPL-3.0-or-later**.
-- **Game Bub Hardware Framework**: Game Bub open-source platform interfaces.
+### v1.0.0
+* Initial port of the CPS-2 arcade FPGA core to Game Bub rev 4.

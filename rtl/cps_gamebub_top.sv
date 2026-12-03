@@ -352,7 +352,7 @@ module cps_gamebub_top (
     .joyana_r1(16'd0), .joyana_r2(16'd0), .joyana_r3(16'd0), .joyana_r4(16'd0),
     .snd_en(6'h3F), .snd_vol(8'hFF),
     .status(status_reg), .dipsw(dipsw_reg),
-    .dip_pause(1'b1), .dip_test(1'b1), .service(1'b1), .tilt(1'b1),
+    .dip_pause(1'b1), .dip_test(dipsw_reg[23]), .service(1'b1), .tilt(1'b1),
     .dip_flip(), .dip_fxlevel(2'b10), .gfx_en(4'hF), .debug_bus(8'd0), .debug_view(),
     .ioctl_addr(ioctl_addr_r), .ioctl_dout(ioctl_dout_r),
     .ioctl_wr(ioctl_wr_96), .ioctl_rom(ioctl_rom_r), .ioctl_ram(1'b0),
@@ -475,7 +475,7 @@ module cps_gamebub_top (
     end
   end
 
-  wire active_360 = LHBL && LVBL && (x_cnt >= 9'd12) && (x_cnt < 9'd372);
+  wire active_360 = LHBL && LVBL && (x_cnt < 9'd384);
   reg        pxl_tog_96 = 1'b0;
   reg [11:0] pxl_rgb_96 = 12'd0;
   always @(posedge clk96) begin

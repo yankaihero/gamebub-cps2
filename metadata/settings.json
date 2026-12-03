@@ -19,6 +19,50 @@
       ]
     },
     {
+      "id": 5,
+      "label": "CRT Scanlines",
+      "address": "0x0",
+      "mask": "0xFFFFFCFF",
+      "type": "list",
+      "default": "0x0",
+      "items": [
+        {
+          "label": "Off",
+          "value": "0x0"
+        },
+        {
+          "label": "25%",
+          "value": "0x100"
+        },
+        {
+          "label": "50%",
+          "value": "0x200"
+        },
+        {
+          "label": "75%",
+          "value": "0x300"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Test Menu",
+      "address": "0x8",
+      "mask": "0xFF7FFFFF",
+      "type": "list",
+      "default": "0x800000",
+      "items": [
+        {
+          "label": "Off",
+          "value": "0x800000"
+        },
+        {
+          "label": "On",
+          "value": "0x0"
+        }
+      ]
+    },
+    {
       "id": 15,
       "label": "Reset",
       "address": "0x2000",

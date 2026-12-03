@@ -14,7 +14,7 @@ class CpsCore extends Module with Core {
       clockSpiHz = 192_000_000
     )
     val video = new VideoV0(
-      videoWidth = 360,
+      videoWidth = 384,
       videoHeight = 224,
       colorDepthR = 4,
       colorDepthG = 4,
